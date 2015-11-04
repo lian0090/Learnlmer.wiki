@@ -12,9 +12,13 @@ y <- model.response(fr)
 
 Try out an example 
 ```R
-formula=Reaction ~ Days + (Days | Subject)
+getXyZ=function(formula){
+#environment() gives the current environment
+#parent.env(environment()) gives the parent of the current environment, in this case, it is the global environment if the function is called from the global environment. 
+e=parent.env(environment())
 fr.form <- subbars(formula)
-fr=model.frame(fr.form)
+
+fr=model.frame(fr.form,e)
 model.response(fr)
 fixedform <- formula
 RHSForm <- function(formula) {
@@ -35,4 +39,10 @@ attr(attr(fr,"terms"),"predvars.fixed") <-
 bars=findbars(RHSForm(formula))
 Z=lapply(bars,FUN=function(x) eval(x[[3]],fr))
 names(Z) <- unlist(lapply(bars, function(x) deparse(x[[3]])))
+
+##get y
+y <- model.response(fr)
+
+return(list(Z=Z,X=X,y=y))
+}
 ```
