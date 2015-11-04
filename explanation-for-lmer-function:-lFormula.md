@@ -7,9 +7,8 @@ lFormula <- function(formula, data=NULL, REML = TRUE,
                      control=lmerControl(), ...)
 {
     control <- control$checkControl ## this is all we really need
-##LL added <<- to make mf and mc globally available    
-mf <<- mc <<- match.call()
-
+mf <- mc <- match.call()
+return()
     ignoreArgs <- c("start","verbose","devFunOnly","control")
     l... <- list(...)
     l... <- l...[!names(l...) %in% ignoreArgs]
@@ -84,13 +83,26 @@ mf <<- mc <<- match.call()
 ```
 
 
-formula=Reaction ~ Days + (Days | Subject); data=sleepstudy;control=lmerControl()
 
-denv is the environment created by data.
-`denv < - checkFormulaData(formula,data,checkLHS=(control$check.formula.LHS=="stop"))`
+
 
 
 ```R
+
+formula=Reaction ~ Days + (Days | Subject)
+data=sleepstudy
+control=lmerControl()
+lFormula <- function(formula, data=NULL, REML = TRUE,
+                     subset, weights, na.action, offset, contrasts = NULL,
+                     control=lmerControl(), ...)
+{
+    control <- control$checkControl ## this is all we really need
+##LL added <<- to make mf and mc globally available   
+##LL added return() after mf to return mf 
+mf <<- mc <<- match.call()
+return()
+}
+lFormula(formula,data)
 
 RHSForm <- function(formula) {
     formula[[length(formula)]]
@@ -167,20 +179,41 @@ Days | Subject
 
  m <- match(c("data", "subset", "weights", "na.action", "offset"),
                names(mf), 0)
+> m
+[1] 3 0 0 0 0
+> names(mf)
+[1] ""        "formula" "data"   
     mf <- mf[c(1, m)]
     mf$drop.unused.levels <- TRUE
     mf[[1]] <- as.name("model.frame")
-    fr.form <- subbars(formula) # substitute "|" by "+"
+> mf
+model.frame(data = data, drop.unused.levels = TRUE)
+
+    > fr.form <- subbars(formula) # substitute "|" by "+"
+> fr.form
+Reaction ~ Days + (Days + Subject)
     environment(fr.form) <- environment(formula)
-    ## (DRY! copied from glFormula)
-    ## model.frame.default looks for these objects in the environment
-    ## of the *formula* (see 'extras', which is anything passed in ...),
-    ## so they have to be put there ...
     for (i in c("weights", "offset")) {
         if (!eval(bquote(missing(x=.(i)))))
             assign(i,get(i,parent.frame()),environment(fr.form))
     }
     mf$formula <- fr.form
+##mf extracted the variable needed in formula into a data.frame.
+> mf
+model.frame(data = data, drop.unused.levels = TRUE, formula = Reaction ~ 
+    Days + (Days + Subject))
+
     fr <- eval(mf, parent.frame())
+> head(fr)
+  Reaction Days Subject
+1 249.5600    0     308
+2 258.7047    1     308
+3 250.8006    2     308
+4 321.4398    3     308
+5 356.8519    4     308
+6 414.6901    5     308
+> class(fr)
+[1] "data.frame"
+
 
 ```
