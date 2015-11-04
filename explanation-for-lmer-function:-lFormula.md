@@ -235,3 +235,5 @@ findbars(RHSForm(formula))
 [[1]]
 Days | Subject
 `
+
+[Make-random-terms-(list-of-matrix-)-from-the-form-of-bar:-mkReTrms](https://github.com/lian0090/Learnlmer/wiki/Make-random-terms-(list-of-matrix-)-from-the-form-of-bar:-mkReTrms)
