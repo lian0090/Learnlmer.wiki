@@ -55,5 +55,7 @@ lmod <<- eval(mc, parent.frame(1L))  ## parse data and formula
              lme4conv=cc) ## prepare output
 }## { lmer }
 
-lmer(formula=Reaction ~ Days + (Days | Subject), sleepstudy)
+lmer(formula=Reaction ~ Days + (Days | Subject), sleep study)
+> names(lmod)
+[1] "fr"      "X"       "reTrms"  "REML"    "formula"
 ```
