@@ -39,3 +39,5 @@ p <- ncol(X) # maybe also do rank check on X here??
 REMLpass <- if(REML) p else 0L
     if(missing(fr)) rho$resp <- mkRespMod(REML = REMLpass, ...) else rho$resp <- mkRespMod(fr, REML = REMLpass)
 ```
+
+The major function in `mkRespMod` is `y <- model.response(fr)`, which gives the response variable 
