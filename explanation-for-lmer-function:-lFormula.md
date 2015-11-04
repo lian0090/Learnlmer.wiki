@@ -236,4 +236,43 @@ findbars(RHSForm(formula))
 Days | Subject
 ```
 
+`mkReTrms` will make the random term matrix
 [Make-random-terms-(list-of-matrix-)-from-the-form-of-bar:-mkReTrms](https://github.com/lian0090/Learnlmer/wiki/Make-random-terms-(list-of-matrix-)-from-the-form-of-bar:-mkReTrms)
+
+```
+> fixedform <- formula
+> nobars(RHSForm(fixedform))
+Days
+> formula
+Reaction ~ Days + (Days | Subject)
+> nb <- nobars(RHSForm(fixedform))
+> nb
+Days
+> mf
+model.frame(data = data, drop.unused.levels = TRUE, formula = Reaction ~ 
+    Days)
+>  mf$formula <- fixedform
+>     ## re-evaluate model frame to extract predvars component
+>     fixedfr <- eval(mf, parent.frame())
+> class(fixedfr)
+[1] "data.frame"
+> head(fixedfr)
+  Reaction Days
+1 249.5600    0
+2 258.7047    1
+3 250.8006    2
+4 321.4398    3
+5 356.8519    4
+6 414.6901    5
+  X <- model.matrix(fixedform, fr, contrasts)
+
+if(is.null(rankX.chk <- control[["check.rankX"]]))
+        rankX.chk <- eval(formals(lmerControl)[["check.rankX"]])[[1]]
+
+> eval(formals(lmerControl)[["check.rankX"]])[[1]]
+[1] "message+drop.cols"
+    X <- chkRank.drop.cols(X, kind=rankX.chk, tol = 1e-7)
+    X <- checkScaleX(X, ctrl= control)
+
+
+```
