@@ -96,9 +96,13 @@ mkReTrms
 > bars
 [[1]]
 Days | Subject
- vapply(bars, is.language, NA)
-unlist(lapply(bars, function(x) deparse(x[[3]])))
-
+>  vapply(bars, is.language, NA)
+Subject 
+   TRUE 
+ 
+> unlist(lapply(bars, function(x) deparse(x[[3]])))
+  Subject 
+"Subject" 
 > term.names <- unlist(lapply(bars, function(x) paste(deparse(x), 
 +         collapse = " ")))
          Subject 
@@ -106,4 +110,31 @@ unlist(lapply(bars, function(x) deparse(x[[3]])))
 > term.names
          Subject 
 "Days | Subject" 
+x=bars[[1]]
+all.vars(x[[3]])
+[1] "Subject"
+
+> substitute(factor(fac),list(fac = x[[3]]))
+factor(Subject)
+> ff <- tryCatch(eval(substitute(factor(fac), 
++             list(fac = x[[3]])), frloc), error = function(e) NULL)
+> ff
+  [1] 308 308 308 308 308 308 308 308 308 308 309 309 309 309 309 309 309 309
+ [19] 309 309 310 310 310 310 310 310 310 310 310 310 330 330 330 330 330 330
+ [37] 330 330 330 330 331 331 331 331 331 331 331 331 331 331 332 332 332 332
+ [55] 332 332 332 332 332 332 333 333 333 333 333 333 333 333 333 333 334 334
+ [73] 334 334 334 334 334 334 334 334 335 335 335 335 335 335 335 335 335 335
+ [91] 337 337 337 337 337 337 337 337 337 337 349 349 349 349 349 349 349 349
+[109] 349 349 350 350 350 350 350 350 350 350 350 350 351 351 351 351 351 351
+[127] 351 351 351 351 352 352 352 352 352 352 352 352 352 352 369 369 369 369
+[145] 369 369 369 369 369 369 370 370 370 370 370 370 370 370 370 370 371 371
+[163] 371 371 371 371 371 371 371 371 372 372 372 372 372 372 372 372 372 372
+18 Levels: 308 309 310 330 331 332 333 334 335 337 349 350 351 352 369 ... 372
+```
+
+`all.vars`  Return a character vector containing all the names which occur in
+     an expression or call.
+```
+> all.vars(formula)
+[1] "Reaction" "Days"     "Subject" 
 ```
