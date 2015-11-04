@@ -59,3 +59,4 @@ lmer(formula=Reaction ~ Days + (Days | Subject), sleep study)
 > names(lmod)
 [1] "fr"      "X"       "reTrms"  "REML"    "formula"
 ```
+`lmod` is returned by `lFormula` function. in `lmod`, `fr` is the data frame, `X` is the fixed effects, `reTrms` is the random effect terms.
