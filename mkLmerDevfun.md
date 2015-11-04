@@ -29,5 +29,13 @@ mkLmerDevfun <- function(fr, X, reTrms, REML = TRUE, start = NULL, verbose=0, co
 }
 ```
 
-merPredD$new is a method for merPredD class. see here for the details of the function
-<a href="https://dl.dropboxusercontent.com/u/13898422/Library/R/lme4/R/AllClass.R">merPredD  in AllClass.R</a>
+merPredD$new is a method for merPredD class defined in Library/R/lme4/R/AllClass.R
+
+```R
+attach(lmod) #lmod from running modified  lmer function 
+REML=T
+p <- ncol(X) # maybe also do rank check on X here??
+    rho <- new.env(parent=parent.env(environment()))
+REMLpass <- if(REML) p else 0L
+    if(missing(fr)) rho$resp <- mkRespMod(REML = REMLpass, ...) else rho$resp <- mkRespMod(fr, REML = REMLpass)
+```
