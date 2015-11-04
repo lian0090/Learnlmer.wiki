@@ -7,7 +7,8 @@ lFormula <- function(formula, data=NULL, REML = TRUE,
                      control=lmerControl(), ...)
 {
     control <- control$checkControl ## this is all we really need
-    mf <- mc <- match.call()
+##LL added <<- to make mf and mc globally available    
+mf <<- mc <<- match.call()
 
     ignoreArgs <- c("start","verbose","devFunOnly","control")
     l... <- list(...)
