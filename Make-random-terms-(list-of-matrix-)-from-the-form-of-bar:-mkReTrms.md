@@ -90,3 +90,20 @@ mkReTrms
     ll
 }
 ```
+
+```R
+> bars=findbars(RHSForm(formula))
+> bars
+[[1]]
+Days | Subject
+ vapply(bars, is.language, NA)
+unlist(lapply(bars, function(x) deparse(x[[3]])))
+
+> term.names <- unlist(lapply(bars, function(x) paste(deparse(x), 
++         collapse = " ")))
+         Subject 
+"Days | Subject" 
+> term.names
+         Subject 
+"Days | Subject" 
+```
