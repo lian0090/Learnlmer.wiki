@@ -276,3 +276,5 @@ if(is.null(rankX.chk <- control[["check.rankX"]]))
 
 
 ```
+
+[chkRank.drop.cols: check-ranks-of-X-and-remove-redundant-columns-of-X](https://github.com/lian0090/Learnlmer/wiki/check-ranks-of-X-and-remove-redundant-columns-of-X)
