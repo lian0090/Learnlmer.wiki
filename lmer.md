@@ -60,3 +60,17 @@ lmer(formula=Reaction ~ Days + (Days | Subject), sleep study)
 [1] "fr"      "X"       "reTrms"  "REML"    "formula"
 ```
 `lmod` is returned by `lFormula` function. in `lmod`, `fr` is the data frame, `X` is the fixed effects, `reTrms` is the random effect terms.
+
+```R
+verbose=0
+start=NULL
+ names(c(lmod, list(start=start,verbose=verbose,control=control)))
+[1] "fr"      "X"       "reTrms"  "REML"    "formula" "start"   "verbose"
+[8] "control"
+devfun <- do.call(mkLmerDevfun,
+		      c(lmod,
+			list(start=start,verbose=verbose,control=control)))
+function (theta) 
+.Call(lmer_Deviance, pp$ptr(), resp$ptr(), as.double(theta))
+<environment: 0x7fa408e1be68>
+```
