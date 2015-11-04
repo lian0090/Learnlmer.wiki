@@ -264,7 +264,32 @@ model.frame(data = data, drop.unused.levels = TRUE, formula = Reaction ~
 4 321.4398    3
 5 356.8519    4
 6 414.6901    5
-  X <- model.matrix(fixedform, fr, contrasts)
+
+> attr(fixedfr,"terms")
+Reaction ~ Days
+attr(,"variables")
+list(Reaction, Days)
+attr(,"factors")
+         Days
+Reaction    0
+Days        1
+attr(,"term.labels")
+[1] "Days"
+attr(,"order")
+[1] 1
+attr(,"intercept")
+[1] 1
+attr(,"response")
+[1] 1
+attr(,".Environment")
+<environment: R_GlobalEnv>
+attr(,"predvars")
+list(Reaction, Days)
+attr(,"dataClasses")
+ Reaction      Days 
+"numeric" "numeric" 
+
+X <- model.matrix(fixedform, fr, contrasts)
 
 if(is.null(rankX.chk <- control[["check.rankX"]]))
         rankX.chk <- eval(formals(lmerControl)[["check.rankX"]])[[1]]
