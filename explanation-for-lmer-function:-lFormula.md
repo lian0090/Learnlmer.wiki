@@ -215,5 +215,23 @@ model.frame(data = data, drop.unused.levels = TRUE, formula = Reaction ~
 > class(fr)
 [1] "data.frame"
 
-
+>   attr(fr,"formula") <- formula
+>     attr(fr,"offset") <- mf$offset
+>  attr(fr,"formula") <- formula
+>     attr(fr,"offset") <- mf$offset
+>     n <- nrow(fr)
+>     ## random effects and terms modules
+>     reTrms <- mkReTrms(findbars(RHSForm(formula)), fr)
+> class(reTrms)
+[1] "list"
+> names(reTrms)
+[1] "Zt"      "theta"   "Lind"    "Gp"      "lower"   "Lambdat" "flist"  
+[8] "cnms"    "Ztlist" 
 ```
+
+`findbars` will find the random terms 
+```R
+findbars(RHSForm(formula))
+[[1]]
+Days | Subject
+`
