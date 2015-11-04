@@ -6,6 +6,7 @@ fr=model.frame(fr.form)
 * get X
 * get Z
 * get y
+
 y <- model.response(fr)
 
 Try out an example 
