@@ -27,7 +27,8 @@ mc <<- mcout <- match.call()
     ## https://github.com/lme4/lme4/issues/50
     ## parse data and formula
     mc[[1]] <- quote(lme4::lFormula)
-    lmod <- eval(mc, parent.frame(1L))  ## parse data and formula
+##LL added <<- for lmod to make it globally available    
+lmod <<- eval(mc, parent.frame(1L))  ## parse data and formula
     mcout$formula <- lmod$formula
     lmod$formula <- NULL
 
