@@ -48,4 +48,75 @@ function (term)
     expandSlash(fb(modterm))
 }
 
+
+ nobars
+function (term) 
+{
+    if (!any(c("|", "||") %in% all.names(term))) 
+        return(term)
+    if (is.call(term) && term[[1]] == as.name("|")) 
+        return(NULL)
+    if (is.call(term) && term[[1]] == as.name("||")) 
+        return(NULL)
+    if (length(term) == 2) {
+        nb <- nobars(term[[2]])
+        if (is.null(nb)) 
+            return(NULL)
+        term[[2]] <- nb
+        return(term)
+    }
+    nb2 <- nobars(term[[2]])
+    nb3 <- nobars(term[[3]])
+    if (is.null(nb2)) 
+        return(nb3)
+    if (is.null(nb3)) 
+        return(nb2)
+    term[[2]] <- nb2
+    term[[3]] <- nb3
+    term
+}
+
+
+```
+
+```R
+##LL's function
+##find all the terms as exactly
+findterms <- function(term) {
+	if (term[[1]] == as.name("~")) 
+		term = term[[length(term)]]
+
+	fft = function(term) {
+		#give a right hand side term
+		if(length(term)>1){
+		if (term[[1]] == as.name("+")) {
+			return(c(fft(term[[2]]), fft(term[[3]])))
+		} else {
+			if (term[[1]] == as.name("(")) 
+				return(fft(term[[2]]))
+			if (term[[1]] == as.name("|")) 
+				return(term[[3]])
+			return(term)
+		}
+	}else{
+		return(term)
+	}
+	}
+	
+
+	term = fft(term)
+	if (!is.list(term)) {
+		term = list(term)
+	}
+	return(term)
+}
+
+##test it
+term=~(1|M)+(1|M:E)+(1|E^2)
+findterms(term)
+term=~(1|E)+E
+findterms(term)
+term=~(1|ME)+M:E
+findterms(term)
+
 ```
