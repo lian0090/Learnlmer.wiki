@@ -19,7 +19,6 @@ e=parent.env(environment())
 fr.form <- subbars(formula)
 
 fr=model.frame(fr.form,e)
-model.response(fr)
 fixedform <- formula
 RHSForm <- function(formula) {
     formula[[length(formula)]]
@@ -37,6 +36,7 @@ attr(attr(fr,"terms"),"predvars.fixed") <-
 
 ##get Z
 bars=findbars(RHSForm(formula))
+
 Z=lapply(bars,FUN=function(x) eval(x[[3]],fr))
 names(Z) <- unlist(lapply(bars, function(x) deparse(x[[3]])))
 
@@ -45,4 +45,9 @@ y <- model.response(fr)
 
 return(list(Z=Z,X=X,y=y))
 }
+```
+
+Try an interaction model
+```R
+formula=Reaction ~  ( 1 | Days:Subject)
 ```
