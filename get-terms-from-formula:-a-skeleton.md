@@ -36,7 +36,7 @@ attr(attr(fr,"terms"),"predvars.fixed") <-
 
 ##get Z
 bars=findbars(RHSForm(formula))
-
+#for every element of bar (bari), bari[[3]] will be the variable after the bar. 
 Z=lapply(bars,FUN=function(x) eval(x[[3]],fr))
 names(Z) <- unlist(lapply(bars, function(x) deparse(x[[3]])))
 
