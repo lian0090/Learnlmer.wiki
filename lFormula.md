@@ -40,6 +40,7 @@ return()
     mf$drop.unused.levels <- TRUE
     mf[[1]] <- as.name("model.frame")
     fr.form <- subbars(formula) # substitute "|" by "+"
+##All the variables in ‘formula’, ‘subset’ and in ‘...’ are looked for first in ‘data’ and then in the environment of ‘formula’, therefore, if there is no data argument, the environment in the formula is searched for. 
     environment(fr.form) <- environment(formula)
     ## (DRY! copied from glFormula)
     ## model.frame.default looks for these objects in the environment
@@ -50,6 +51,7 @@ return()
             assign(i,get(i,parent.frame()),environment(fr.form))
     }
     mf$formula <- fr.form
+#evaluate mf in the parent.frame of eval function, which is the current calling environment. It is the default argument
     fr <- eval(mf, parent.frame())
     ## store full, original formula & offset
     attr(fr,"formula") <- formula
