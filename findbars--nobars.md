@@ -81,8 +81,8 @@ function (term)
 
 ```R
 ##LL's function
-##find all the terms as exactly
-findterms <- function(term) {
+##find all the terms, (replace random terms as the fixed terms)
+termsSubbar <- function(term) {
 	if (term[[1]] == as.name("~")) 
 		term = term[[length(term)]]
 
@@ -113,10 +113,41 @@ findterms <- function(term) {
 
 ##test it
 term=~(1|M)+(1|M:E)+(1|E^2)
-findterms(term)
+termsSubbar(term)
 term=~(1|E)+E
-findterms(term)
+termsSubbar(term)
 term=~(1|ME)+M:E
-findterms(term)
+termsSubbar(term)
+
+```
+
+##find all terms as they are. (random as random,fixed as fixed, but as a list of terms )
+```R
+findterms<- function(term) {
+	if (term[[1]] == as.name("~")) 
+		term = term[[length(term)]]
+
+	fft = function(term) {
+		#give a right hand side term
+		if(length(term)>1){
+		if (term[[1]] == as.name("+")) {
+			return(c(fft(term[[2]]), fft(term[[3]])))
+		} else {
+			
+			return(term)
+		}
+	}else{
+		return(term)
+	}
+	}
+	
+
+	term = fft(term)
+	if (!is.list(term)) {
+		term = list(term)
+	}
+	return(term)
+}
+
 
 ```
