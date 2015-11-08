@@ -12,6 +12,11 @@ Error: object 'b' not found
 > b
 [1] 9
 
+```
+
+use `<-`. Note `b.x` and `b.x<-` are different functions. if you only defined `b.x<-`, you will not find `b.x` function
+
+```
 `b.x<-`<-function(x,value){x$b<-value;x}
 b.x<-function(x){return(x$b)}
 x=list(b=1)
