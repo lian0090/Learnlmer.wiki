@@ -14,6 +14,7 @@ Error: object 'b' not found
 
 ```
 
+
 use `<-`. Note `b.x` and `b.x<-` are different functions. if you only defined `b.x<-`, you will not find `b.x` function
 
 ```
@@ -26,4 +27,20 @@ $b
 
 > b.x(x)
 [1] 5
+```
+
+eval.parent combine with substitute will only change variables  one level above. 
+```
+updatea<-function(a,b=1){update.aa=function(a,b)eval.parent(substitute(a[["b"]]<-b)); update.aa(a,b);a}
+a=list(b=1)
+updatea(a,10)
+$b
+[1] 10
+
+> a
+$b
+[1] 1
+update.aa<-function(a,b)eval.parent(substitute(a[["b"]]<-b))
+##list(a=substitute(a),z=z), therfore, eval.parent will evaluate a from the global environment, before evaluation, z will be  replaced by the z in the arguments, therefore, z is evaluated from the local environment of updatea
+updatea<-function(a,z){ eval.parent(substitute(update.aa(a,z$b),list(a=quote(a),z=z)));a}
 ```
