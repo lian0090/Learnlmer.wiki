@@ -84,4 +84,7 @@ SEXP updateform(SEXP old, SEXP new)
 ```
 
 TAG() and SET_TAG() allow you to get and set the tag (aka name) associated with an element of a pairlist. The tag should be a symbol. To create a symbol (the equivalent of as.symbol() in R), use install().
-
+library(inline)
+oldformula<-~(1|M)+(1|E)+X;
+newformula<-~(1|M);
+ car<-cfunction("x=any",CADR(old)
