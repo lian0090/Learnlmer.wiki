@@ -42,5 +42,20 @@ $b
 [1] 1
 update.aa<-function(a,b)eval.parent(substitute(a[["b"]]<-b))
 ##list(a=substitute(a),z=z), therfore, eval.parent will evaluate a from the global environment, before evaluation, z will be  replaced by the z in the arguments, therefore, z is evaluated from the local environment of updatea
-updatea<-function(a,z){ eval.parent(substitute(update.aa(a,z$b),list(a=quote(a),z=z)));a}
+updatea<-function(a,z){ b=z[['b']];print(ubstitute(update.aa(a,b)));eval.parent(substitute(update.aa(a,b)));a}
+a=list(b=30)
+b=list(b=50)
+updatea(b,list(b=20))
+> updatea(b,list(b=20))
+$b
+[1] 20
+
+> b
+$b
+[1] 20
+
+> a
+$b
+[1] 30
 ```
+In `eval.parent(substitute(update.aa(a,b)))` of `updatea(b,20)`,Even if b exists in the global environment, substitute() first searches the local environment of updatea to look for b. substitute also substitute a by the argument b.  eval.parent then evaluate the expression in the global environment `update.aa(b,20)`. 
