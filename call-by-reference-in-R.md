@@ -12,5 +12,13 @@ Error: object 'b' not found
 > b
 [1] 9
 
+`b.x<-`<-function(x,value){x$b<-value;x}
+b.x<-function(x){return(x$b)}
+x=list(b=1)
+> x
+$b
+[1] 5
 
+> b.x(x)
+[1] 5
 ```
