@@ -1,11 +1,37 @@
 update.formula is in STAT package. 
+
+update actually calls the function on newly updated formula. Not individually update each term
 ```R
+update.default <-
+    function (object, formula., ..., evaluate = TRUE)
+{
+    if (is.null(call <- getCall(object)))
+	stop("need an object with call component")
+    extras <- match.call(expand.dots = FALSE)$...
+    if (!missing(formula.))
+	call$formula <- update.formula(formula(object), formula.)
+    if(length(extras)) {
+	existing <- !is.na(match(names(extras), names(call)))
+	## do these individually to allow NULL to remove entries.
+	for (a in names(extras)[existing]) call[[a]] <- extras[[a]]
+	if(any(!existing)) {
+	    call <- c(as.list(call), extras[!existing])
+	    call <- as.call(call)
+	}
+    }
+    if(evaluate) eval(call, parent.frame())
+    else call
+}
+
+
 update.formula <- function (old, new, ...)
 {
     tmp <- .Call(C_updateform, as.formula(old), as.formula(new))
     out <- formula(terms.formula(tmp, simplify = TRUE))
     return(out)
 }
+
+
 ```
 ```C
 
@@ -84,7 +110,21 @@ SEXP updateform(SEXP old, SEXP new)
 ```
 
 TAG() and SET_TAG() allow you to get and set the tag (aka name) associated with an element of a pairlist. The tag should be a symbol. To create a symbol (the equivalent of as.symbol() in R), use install().
+```R
 library(inline)
-oldformula<-~(1|M)+(1|E)+X;
-newformula<-~(1|M);
- car<-cfunction("x=any",CADR(old)
+oldformula<-y~(1|M)+(1|E)+X;
+newformula<-y~(1|M);
+update.formula(oldformula,newformula)
+car <- cfunction(c(x = "ANY"), 'return CAR(x);')
+cdr <- cfunction(c(x = "ANY"), 'return CDR(x);')
+cadr <- cfunction(c(x = "ANY"), 'return CADR(x);')
+caddr<- cfunction(c(x = "ANY"), 'return CADDR(x);')
+
+> cadr(oldformula)
+y
+> caddr(oldformula)
+(1 | M) + (1 | E) + X
+```
+
+You can make new pairlists with CONS() and new calls with LCONS(). Remember to set the last value to R_NilValue. Since these are R objects as well, they are eligible for garbage collection and must be PROTECTed. In fact, it is unsafe to write code like the following:
+
