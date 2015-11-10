@@ -55,8 +55,20 @@ Error: object 'formula.data' not found
 [1] "a"
 > y=c(1:10)
 > model.matrix(formula.dat)
-```
+   (Intercept)  y   X
+1            1  1 0.2
+2            1  2 0.2
+3            1  3 0.3
+4            1  4 0.3
+5            1  5 0.4
+6            1  6 0.4
+7            1  7 0.5
+8            1  8 0.5
+9            1  9 0.7
+10           1 10 0.7
 
+```
+From the above example, we can see that as long as the environment of formula is not NULL, data.frame will be able to trace back to the global environment. 
 
 * replace bars in formula by + sign.
 ```R
