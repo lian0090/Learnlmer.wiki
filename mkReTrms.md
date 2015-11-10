@@ -10,7 +10,10 @@ mkReTrms
     term.names <- unlist(lapply(bars, function(x) paste(deparse(x), 
         collapse = " ")))
     mkBlist <- function(x) {
-        frloc <- fr
+##get local data.frame (frloc<-fr)        
+frloc <- fr
+       
+        ##change all the variables under the bar to be factors. 
         for (i in all.vars(x[[3]])) {
             if (!is.null(frloc[[i]])) 
                 frloc[[i]] <- factor(frloc[[i]])
@@ -23,6 +26,7 @@ mkReTrms
         if (all(is.na(ff))) 
             stop("Invalid grouping factor specification, ", deparse(x[[3]]))
         nl <- length(levels(ff))
+### evaluate the term above the bar
         mm <- model.matrix(eval(substitute(~foo, list(foo = x[[2]]))), 
             frloc)
         nc <- ncol(mm)
