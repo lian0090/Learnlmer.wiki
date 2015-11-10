@@ -43,6 +43,20 @@ attr(,"assign")
 ```
 From the above example we can see that X is not in the environment created by dat, therefore, the global environment is searched for X  with `model.matrix(formula.dat)`. Since `y` is in the environment created by dat, `model.matrix(formula.dat)` searched the dat environment first for y. That's y is different from the second calling of model.matrix.
 
+However, if both data is NULL and the environment of formula is NULL, model.matrix will not be able to find any terms.
+```R
+> environment(formula.dat)=NULL
+> formula.data
+Error: object 'formula.data' not found
+
+> dat=list(a=1)
+> environment(formula.dat)=list2env(dat)
+> ls(environment(formula.dat))
+[1] "a"
+> y=c(1:10)
+> model.matrix(formula.dat)
+```
+
 
 * replace bars in formula by + sign.
 ```R
