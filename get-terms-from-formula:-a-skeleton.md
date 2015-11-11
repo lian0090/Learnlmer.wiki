@@ -46,11 +46,11 @@ From the above example we can see that X is not in the environment created by da
 However, if both data is NULL and the environment of formula is NULL, model.matrix will not be able to find any terms.
 ```R
 > environment(formula.dat)=NULL
-> formula.data
-Error: object 'formula.data' not found
-
+> model.matrix(formula.dat)
+Error in eval(expr, envir, enclos) : object 'y' not found
 > dat=list(a=1)
-> environment(formula.dat)=list2env(dat)
+>denv=list2env(dat)
+> environment(formula.dat)=denv
 > ls(environment(formula.dat))
 [1] "a"
 > y=c(1:10)
@@ -67,8 +67,25 @@ Error: object 'formula.data' not found
 9            1  9 0.7
 10           1 10 0.7
 
+
+> environment(formula.dat)=NULL
+> model.matrix(formula.dat,data=denv)
+   (Intercept)  y   X
+1            1  1 0.2
+2            1  2 0.2
+3            1  3 0.3
+4            1  4 0.3
+5            1  5 0.4
+6            1  6 0.4
+7            1  7 0.5
+8            1  8 0.5
+9            1  9 0.7
+10           1 10 0.7
+attr(,"assign")
+[1] 0 1 2
+
 ```
-From the above example, we can see that as long as the environment of formula is not NULL, data.frame will be able to trace back to the global environment. 
+From the above example, we can see that as long as the environment of formula or data is not NULL, data.frame will be able to trace back to the global environment. 
 
 * replace bars in formula by + sign.
 ```R
