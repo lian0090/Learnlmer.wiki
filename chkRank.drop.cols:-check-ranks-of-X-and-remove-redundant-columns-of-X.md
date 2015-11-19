@@ -1,4 +1,4 @@
-The core function is this,
+The core function is this, return the columns of X that corresponds to the first k pivot of X. 
 ```R
   keep <- qr.X$pivot[seq_len(rnkX)]
   X=X[,keep]
