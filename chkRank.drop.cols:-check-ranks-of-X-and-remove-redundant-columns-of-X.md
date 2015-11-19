@@ -1,3 +1,9 @@
+The core function is this,
+```R
+  keep <- qr.X$pivot[seq_len(rnkX)]
+  X=X[,keep]
+```
+
 ```R
 chkRank.drop.cols <- function(X, kind, tol = 1e-7, method = "qr.R") {
     ## Test and match arguments:
