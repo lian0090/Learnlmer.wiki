@@ -1,4 +1,4 @@
-```
+```R
 getGroups.data.frame <-
   ## Return the groups associated with object according to form for level
   function(object, form = formula(object), level, data, sep = "/")
