@@ -323,3 +323,24 @@ lme.formula <-
   estOut
 }
 ```
+
+
+## get some tests
+getCall <-
+  function(fixed,
+       data = sys.frame(sys.parent()),
+       random = pdSymm( eval( as.call( fixed[ -2 ] ) ) ),
+       correlation = NULL,
+       weights = NULL,
+       subset,
+       method = c("REML", "ML"),
+       na.action = na.fail,
+       control = list(),
+           contrasts = NULL,
+           keep.data = TRUE)
+{
+   Call<-match.call()
+   Call[[1]]<-quote(lme.formula)
+   return(Call)
+}
+getCall(y~1,random=pd1,data=wheat.Y)
