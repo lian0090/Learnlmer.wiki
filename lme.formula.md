@@ -30,6 +30,7 @@ lme.formula <-
   method <- match.arg(method)
   REML <- method == "REML"
   reSt <- reStruct(random, REML = REML, data = NULL)
+##getGroupsFormula needs a named list, if the list element is not named, it will return NULL
   groups <- getGroupsFormula(reSt)
   if (is.null(groups)) {
     if (inherits(data, "groupedData")) {
@@ -326,6 +327,7 @@ lme.formula <-
 
 
 ## get some tests
+```
 getCall <-
   function(fixed,
        data = sys.frame(sys.parent()),
@@ -341,6 +343,30 @@ getCall <-
 {
    Call<-match.call()
    Call[[1]]<-quote(lme.formula)
-   return(Call)
+miss.data <- missing(data) || !is.data.frame(data)
+
+  ## control parameters
+  controlvals <- lmeControl()
+  if (!missing(control)) {
+    controlvals[names(control)] <- control
+  }
+
+  ##
+  ## checking arguments
+  ##
+  if (!inherits(fixed, "formula") || length(fixed) != 3) {
+    stop("\nfixed-effects model must be a formula of the form \"resp ~ pred\"")
+  }
+  method <- match.arg(method)
+  REML <- method == "REML"
+   return(environment())
 }
-getCall(y~1,random=pd1,data=wheat.Y)
+pd1<-pdSymm(~ENV,data=wheat.Y)
+pd2<-pdIdent(~VAR,data=wheat.Y)
+denv=getCall(y~1,random=list(ENV=pd1),data=wheat.Y)
+lm1=lme(y~1,random=list(ENV=pd1),data=wheat.Y)
+lm2=lme(y~1,random=list(Block=pdBlocked(list(pd1,pd2))),data=wheat.Y)
+denv=getCall(y~1,random=list(Block=pdBlocked(list(pd1,pd2))),data=wheat.Y)
+attach(denv)
+```
+
