@@ -1,4 +1,4 @@
-```
+```R
 lme.formula <-
   function(fixed,
 	   data = sys.frame(sys.parent()),
@@ -327,7 +327,7 @@ lme.formula <-
 
 
 ## get some tests
-```
+```R
 getCall <-
   function(fixed,
        data = sys.frame(sys.parent()),
