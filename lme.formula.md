@@ -23,6 +23,8 @@ wheat.Y$EV=1
 wheat.Y=groupedData(y~1|EV,data=wheat.Y)
 pd1<-pdSymm(~-1+ENV,data=wheat.Y)
 pd2<-pdIdent(~-1+VAR,data=wheat.Y)
+#this seems to work.
+lm2=lme(y~1,random=list(one=pdBlocked(list(pd1,pd2))))
 lm2=lme(y~1,random=list(pdBlocked(list(pd1,pd2))),data=wheat.Y)
 Error in getGroups.data.frame(dataMix, groups) : 
   invalid formula for groups
